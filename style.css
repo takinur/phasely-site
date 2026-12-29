@@ -1,0 +1,63 @@
+@font-face {
+  font-family: Lexend;
+  src: url(assets/lexend.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #180b2f);
+  --ink: light-dark(#240a52, #f3eefc);
+  --soft: light-dark(#665a80, #b8abd2);
+  --card: light-dark(#f6f3fa, #25153f);
+  --tube: light-dark(#e4dfee, #3a2a5c);
+  --flow: light-dark(#00a596, #1fc8b7);
+  --go: light-dark(#007a6f, #1fc8b7);
+  --need: light-dark(#c2185b, #ff7dac);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 Lexend, "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+header, main, footer { width: min(100% - 2.5rem, 43rem); margin-inline: auto; }
+header { padding-block: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: inherit; font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+.brand span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .8rem; background: light-dark(var(--card), #fff); }
+.brand img { width: 1.9rem; height: 1.9rem; }
+h1 { font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.12; letter-spacing: -.02em; font-weight: 650; margin: 2rem 0 .75rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 620; margin: 3.25rem 0 .75rem; text-wrap: balance; }
+h3 { font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 .35rem; }
+p, li, dd { text-wrap: pretty; }
+p { margin: 0 0 1rem; }
+ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+li { margin-bottom: .45rem; }
+li::marker { color: var(--flow); }
+a { color: var(--go); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--need); outline-offset: 3px; border-radius: .25rem; }
+.lead { font-size: 1.1875rem; }
+.soft { color: var(--soft); font-size: .9375rem; }
+
+/* The popup's progress line, here showing how far each kind of data goes. */
+.line { list-style: none; margin: 2.25rem 0 0; padding: 0; }
+.line li { position: relative; margin: 0; padding: 0 0 1.75rem 3.25rem; }
+.line li::before { content: ""; position: absolute; left: .55rem; top: .4rem; bottom: -.4rem; width: .8rem; background: var(--tube); }
+.line li:first-child::before { background: var(--flow); }
+.line li:last-child { padding-bottom: 0; }
+.line li:last-child::before { display: none; }
+.line li::after { content: ""; position: absolute; left: 0; top: .1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: .5rem solid var(--tube); background: var(--ground); }
+.line li:first-child::after { border-color: var(--flow); }
+.line strong { display: block; font-weight: 600; }
+
+.notice { background: var(--card); border-radius: 1.5rem; padding: 1.1rem 1.4rem; margin: 1.25rem 0; }
+.notice p:last-child { margin: 0; }
+dl { margin: 0 0 1rem; }
+dt { font-weight: 600; margin-top: 1.1rem; }
+dd { margin: .15rem 0 0; }
+.button { display: inline-block; margin-top: 1rem; padding: .7rem 1.5rem; border-radius: 99rem; background: var(--go); color: light-dark(#fff, #0c1f1d); font-weight: 600; text-decoration: none; }
+footer { margin-top: 4rem; padding-block: 1.5rem 3rem; border-top: .4rem solid var(--tube); }
+footer p { margin: 0; }
